@@ -1,0 +1,117 @@
+# Web Migration Roadmap and Checklist
+
+## Purpose
+- Track what is done, what is in progress, and what is next.
+- Keep handoff context clear for any LLM or developer.
+- Update this file immediately after each completed task.
+
+## Project Decisions (Locked In)
+- [x] Migrate to web-first architecture.
+- [x] Start with fresh and empty data.
+- [x] Deploy on Cloudflare.
+- [x] Remove desktop code and proceed web-only.
+
+## Current Snapshot
+- Last updated: 2026-02-19
+- Current phase: Phase 0 (Planning and tracking setup)
+- Overall status: In progress
+
+## Phase Checklist
+
+### Phase 0: Planning and Tracking
+- [x] Confirm migration goals and constraints.
+- [x] Choose target platform and deployment provider.
+- [x] Create shared roadmap/checklist file for cross-LLM continuity.
+- [ ] Create a dedicated migration branch.
+
+### Phase 1: Architecture Foundation
+- [ ] Finalize target stack: Next.js + Supabase + Cloudflare.
+- [ ] Mark Python/FastAPI backend as legacy path (temporary).
+- [ ] Add `.env.example` for Supabase and deployment variables.
+- [ ] Add architecture notes (auth, data flow, storage, roles).
+
+### Phase 2: Supabase Setup
+- [ ] Create Supabase project.
+- [ ] Create schema for:
+  - [ ] `profiles`
+  - [ ] `service_users`
+  - [ ] `forms`
+  - [ ] `appointments`
+  - [ ] `activity_log`
+- [ ] Add Row Level Security policies.
+- [ ] Add role model (`staff`, `supervisor`).
+
+### Phase 3: Authentication Migration
+- [ ] Add Supabase client to frontend.
+- [ ] Replace custom login with Supabase Auth.
+- [ ] Add session handling and route protection.
+- [ ] Wire user profile + role loading.
+
+### Phase 4: Data Layer Migration
+- [ ] Replace API calls with Supabase queries:
+  - [ ] Dashboard service-user listing.
+  - [ ] Form load (by user/month/year).
+  - [ ] Form save/update.
+  - [ ] Appointments load/save.
+- [ ] Remove dependency on local SQLite for web flow.
+
+### Phase 5: Feature Completion (Web)
+- [ ] Manage Service Users page.
+- [ ] Manage App Users page (supervisor only).
+- [ ] Activity Log page (supervisor only).
+- [ ] First-login password change equivalent.
+
+### Phase 6: PDF and Files
+- [ ] Choose PDF generation strategy for web deployment.
+- [ ] Implement PDF generation in web flow.
+- [ ] Store generated files in Supabase Storage (if needed).
+- [ ] Add user-facing download flow.
+
+### Phase 7: Cloudflare Deployment
+- [ ] Add Cloudflare deployment config.
+- [ ] Configure environment variables.
+- [ ] Configure auth callback and allowed origins.
+- [ ] Deploy staging.
+- [ ] Run staging validation checklist.
+- [ ] Deploy production.
+
+### Phase 8: Cutover and Cleanup
+- [ ] Set web app as primary system.
+- [ ] Remove any remaining desktop references from docs/config.
+- [ ] Disable legacy web backend path if no longer required.
+- [ ] Final smoke test on production.
+
+### Phase 9: Hardening and Handover
+- [ ] Security review (RLS, auth, role checks).
+- [ ] Functional test pass of critical workflows.
+- [ ] Create admin runbook and support notes.
+- [ ] Create final migration summary.
+
+## Progress Log
+- 2026-02-19:
+  - Confirmed migration direction with user:
+    - Fresh data
+    - Cloudflare target
+    - Remove desktop code
+  - Created this tracking file.
+  - Deleted desktop app directory `/KeyWorkerApp` from repository.
+
+## Update Rules (Always Follow)
+- After each completed task:
+  - Mark checkbox from `[ ]` to `[x]`.
+  - Update `Last updated` date.
+  - Append a short note in `Progress Log`.
+- If scope changes:
+  - Add a new checklist item instead of deleting old context.
+- If blocked:
+  - Add a `BLOCKED:` note in `Progress Log` with reason and next action.
+
+## Handoff Prompt Template
+Use this with another LLM:
+
+```text
+Read WEB_MIGRATION_CHECKLIST.md first.
+Continue from the first unchecked item in the current phase.
+When you complete a task, update checkboxes, Last updated, and Progress Log.
+Project is web-only. Desktop code has been removed.
+```
