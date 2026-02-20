@@ -1,5 +1,7 @@
 import axios from 'axios';
 
+// Legacy client used by the FastAPI backend path.
+// New work should migrate to Supabase in src/lib/supabase.
 const api = axios.create({
     baseURL: 'http://localhost:8000',
 });

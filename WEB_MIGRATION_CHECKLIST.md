@@ -13,7 +13,7 @@
 
 ## Current Snapshot
 - Last updated: 2026-02-19
-- Current phase: Phase 0 (Planning and tracking setup)
+- Current phase: Phase 3 (Authentication migration)
 - Overall status: In progress
 
 ## Phase Checklist
@@ -22,24 +22,25 @@
 - [x] Confirm migration goals and constraints.
 - [x] Choose target platform and deployment provider.
 - [x] Create shared roadmap/checklist file for cross-LLM continuity.
-- [ ] Create a dedicated migration branch.
+- [x] Create a dedicated migration branch.
 
 ### Phase 1: Architecture Foundation
-- [ ] Finalize target stack: Next.js + Supabase + Cloudflare.
-- [ ] Mark Python/FastAPI backend as legacy path (temporary).
-- [ ] Add `.env.example` for Supabase and deployment variables.
-- [ ] Add architecture notes (auth, data flow, storage, roles).
+- [x] Finalize target stack: Next.js + Supabase + Cloudflare.
+- [x] Mark Python/FastAPI backend as legacy path (temporary).
+- [x] Add `.env.example` for Supabase and deployment variables.
+- [x] Add architecture notes (auth, data flow, storage, roles).
 
 ### Phase 2: Supabase Setup
-- [ ] Create Supabase project.
-- [ ] Create schema for:
-  - [ ] `profiles`
-  - [ ] `service_users`
-  - [ ] `forms`
-  - [ ] `appointments`
-  - [ ] `activity_log`
-- [ ] Add Row Level Security policies.
-- [ ] Add role model (`staff`, `supervisor`).
+- [x] Create Supabase project.
+- [x] Prepare SQL migration script for schema + RLS.
+- [x] Create schema for:
+  - [x] `profiles`
+  - [x] `service_users`
+  - [x] `forms`
+  - [x] `appointments`
+  - [x] `activity_log`
+- [x] Add Row Level Security policies.
+- [x] Add role model (`staff`, `supervisor`).
 
 ### Phase 3: Authentication Migration
 - [ ] Add Supabase client to frontend.
@@ -95,6 +96,23 @@
     - Remove desktop code
   - Created this tracking file.
   - Deleted desktop app directory `/KeyWorkerApp` from repository.
+  - Created branch `codex/web-migration-phase1`.
+  - Added architecture docs and migration scaffolding:
+    - `webapp/ARCHITECTURE.md`
+    - `webapp/backend/README_LEGACY.md`
+    - `webapp/frontend/.env.example`
+    - `webapp/supabase/001_initial_schema_and_rls.sql`
+    - `webapp/supabase/README.md`
+  - Added initial frontend Supabase config scaffold:
+    - `webapp/frontend/src/lib/supabase/config.ts`
+    - `webapp/frontend/src/lib/supabase/README.md`
+  - BLOCKED: Could not install `@supabase/supabase-js` in this environment (`ENOTFOUND registry.npmjs.org`).
+    - Next action: run `npm install @supabase/supabase-js` from a network-enabled environment.
+  - Step complete: Supabase project created.
+  - Step complete: Supabase schema and security SQL executed successfully.
+  - Step complete: Supabase Email auth enabled and first user created.
+  - Step complete: First user promoted to `supervisor`.
+  - Step complete: Frontend `.env.local` created with Supabase public config.
 
 ## Update Rules (Always Follow)
 - After each completed task:
