@@ -9,7 +9,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 
 export default function DashboardPage() {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const router = useRouter();
   const [serviceUsers, setServiceUsers] = useState<any[]>([]);
   const [selectedUser, setSelectedUser] = useState<string>('');
@@ -57,7 +57,7 @@ export default function DashboardPage() {
         <h1 className="text-3xl font-bold">Alyson House Records</h1>
         <div className="flex gap-4">
           <span className="text-slate-600 self-center">Welcome, {user.username}</span>
-          <Button variant="outline" onClick={() => router.push('/login')}>Logout</Button>
+          <Button variant="outline" onClick={() => void logout()}>Logout</Button>
         </div>
       </div>
 

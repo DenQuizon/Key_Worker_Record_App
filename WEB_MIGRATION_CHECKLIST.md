@@ -12,8 +12,8 @@
 - [x] Remove desktop code and proceed web-only.
 
 ## Current Snapshot
-- Last updated: 2026-02-19
-- Current phase: Phase 3 (Authentication migration)
+- Last updated: 2026-02-21
+- Current phase: Phase 4 (Data layer migration)
 - Overall status: In progress
 
 ## Phase Checklist
@@ -43,10 +43,10 @@
 - [x] Add role model (`staff`, `supervisor`).
 
 ### Phase 3: Authentication Migration
-- [ ] Add Supabase client to frontend.
-- [ ] Replace custom login with Supabase Auth.
-- [ ] Add session handling and route protection.
-- [ ] Wire user profile + role loading.
+- [x] Add Supabase client to frontend.
+- [x] Replace custom login with Supabase Auth.
+- [x] Add session handling and route protection.
+- [x] Wire user profile + role loading.
 
 ### Phase 4: Data Layer Migration
 - [ ] Replace API calls with Supabase queries:
@@ -113,6 +113,13 @@
   - Step complete: Supabase Email auth enabled and first user created.
   - Step complete: First user promoted to `supervisor`.
   - Step complete: Frontend `.env.local` created with Supabase public config.
+  - Step complete: `@supabase/supabase-js` installed in frontend.
+  - Step complete: Authentication migrated to Supabase:
+    - Added Supabase client singleton.
+    - Replaced legacy login flow with `signInWithPassword`.
+    - Added session sync + auth state listener + route protection.
+    - Added profile/role loading from `public.profiles`.
+  - Fix applied: hydration warning from browser extension (`darkreader`) suppressed in root layout.
 
 ## Update Rules (Always Follow)
 - After each completed task:

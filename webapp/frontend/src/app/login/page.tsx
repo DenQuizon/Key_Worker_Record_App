@@ -6,13 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
-import api from '@/lib/api';
 
 export default function LoginPage() {
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
-    const { login } = useAuth();
+    const { signIn } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -21,20 +20,13 @@ export default function LoginPage() {
         setIsLoading(true);
 
         try {
-            const form = new FormData();
-            // Our backend uses JSON for token endpoint because we defined a Pydantic model LoginRequest
-            // But usually OAuth2 uses form-data. My backend implementation used `LoginRequest` body, so JSON is correct.
-
-            const res = await api.post('/token', { username, password });
-            login(res.data.access_token, {
-                id: res.data.user_id,
-                username: res.data.username,
-                role: res.data.role,
-                first_login: res.data.first_login
-            });
-        } catch (err: any) {
+            const result = await signIn(email, password);
+            if (result.error) {
+                setError(result.error);
+            }
+        } catch (err) {
             console.error(err);
-            setError(err.response?.data?.detail || 'Login failed');
+            setError('Login failed');
         } finally {
             setIsLoading(false);
         }
@@ -50,12 +42,13 @@ export default function LoginPage() {
                     <CardContent className="space-y-4">
                         {error && <div className="text-red-500 text-sm">{error}</div>}
                         <div className="space-y-2">
-                            <Label htmlFor="username">Username</Label>
+                            <Label htmlFor="email">Email</Label>
                             <Input
-                                id="username"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                placeholder="Enter username"
+                                id="email"
+                                type="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Enter email"
                                 required
                             />
                         </div>
