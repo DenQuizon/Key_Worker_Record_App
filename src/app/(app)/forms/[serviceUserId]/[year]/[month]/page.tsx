@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { FormTabs } from "@/components/forms/FormTabs";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDateUK } from "@/lib/date";
 import { getOrCreateMonthlyForm } from "@/lib/forms";
@@ -31,5 +32,5 @@ export default async function MonthlyFormPage({ params }: FormPageProps) {
 
   const period = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
 
-  return <div className="space-y-6"><Card><CardHeader><CardTitle>{serviceUser.name}</CardTitle><CardDescription>DOB: {formatDateUK(serviceUser.date_of_birth)} · {period}</CardDescription></CardHeader><CardContent><p className="text-sm text-muted-foreground">Monthly key worker record</p></CardContent></Card><FormTabs appointmentTypes={appointmentTypes} appointments={appointments} initialForm={form} serviceUser={serviceUser} /></div>;
+  return <div className="space-y-6"><Card><CardHeader className="gap-4 sm:flex-row sm:items-start sm:justify-between"><div><CardTitle>{serviceUser.name}</CardTitle><CardDescription>DOB: {formatDateUK(serviceUser.date_of_birth)} · {period}</CardDescription></div><Button render={<a href={`/api/pdf/${serviceUser.id}/${year}/${month}`} target="_blank" rel="noreferrer" />} variant="outline">Export PDF</Button></CardHeader><CardContent><p className="text-sm text-muted-foreground">Monthly key worker record</p></CardContent></Card><FormTabs appointmentTypes={appointmentTypes} appointments={appointments} initialForm={form} serviceUser={serviceUser} /></div>;
 }
