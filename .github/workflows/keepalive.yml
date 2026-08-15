@@ -1,0 +1,20 @@
+# Pings Supabase so the free-tier project doesn't auto-pause after 7 days of inactivity.
+# Requires two repo secrets to be set in GitHub repo Settings > Secrets and variables > Actions:
+#   SUPABASE_KEEPALIVE_URL  - e.g. https://<project-ref>.supabase.co/rest/v1/service_users?select=id&limit=1
+#   SUPABASE_ANON_KEY       - the project's anon/public API key
+name: Supabase keepalive
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 */4 * *"
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl --fail --silent --show-error -X GET "${{ secrets.SUPABASE_KEEPALIVE_URL }}" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
