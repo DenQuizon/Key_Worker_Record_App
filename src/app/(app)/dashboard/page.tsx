@@ -47,7 +47,7 @@ export default async function DashboardPage() {
       <Card>
         <CardHeader><CardTitle>Service users</CardTitle></CardHeader>
         <CardContent className="space-y-2">
-          {serviceUsers.map((serviceUser) => <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3" key={serviceUser.id}><span className="font-medium">{serviceUser.name}</span><Button render={<Link href={`/forms/${serviceUser.id}/${currentYear}/${currentMonth}`} />} size="sm" variant="outline">Open this month&apos;s form</Button></div>)}
+          {serviceUsers.map((serviceUser) => <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3" key={serviceUser.id}><span className="font-medium">{serviceUser.name}</span><Button nativeButton={false} render={<Link href={`/forms/${serviceUser.id}/${currentYear}/${currentMonth}`} />} size="sm" variant="outline">Open this month&apos;s form</Button></div>)}
           {serviceUsers.length === 0 && <p className="text-sm text-muted-foreground">No service users have been added yet.</p>}
         </CardContent>
       </Card>

@@ -26,7 +26,7 @@ export default async function ServiceUsersPage() {
             <table className="w-full min-w-160 text-left text-sm">
               <thead className="bg-muted/60 text-muted-foreground"><tr><th className="px-3 py-2 font-medium">Name</th><th className="px-3 py-2 font-medium">DOB</th><th className="px-3 py-2 font-medium"><span className="sr-only">Open monthly form</span></th></tr></thead>
               <tbody>
-                {serviceUsers.map((serviceUser) => <tr className="border-t" key={serviceUser.id}><td className="px-3 py-3 font-medium">{serviceUser.name}</td><td className="px-3 py-3">{formatDateUK(serviceUser.date_of_birth) || "—"}</td><td className="px-3 py-3 text-right"><Button render={<Link href={`/forms/${serviceUser.id}/${currentYear}/${currentMonth}`} />} size="sm" variant="outline">Open this month&apos;s form</Button></td></tr>)}
+                {serviceUsers.map((serviceUser) => <tr className="border-t" key={serviceUser.id}><td className="px-3 py-3 font-medium">{serviceUser.name}</td><td className="px-3 py-3">{formatDateUK(serviceUser.date_of_birth) || "—"}</td><td className="px-3 py-3 text-right"><Button nativeButton={false} render={<Link href={`/forms/${serviceUser.id}/${currentYear}/${currentMonth}`} />} size="sm" variant="outline">Open this month&apos;s form</Button></td></tr>)}
                 {serviceUsers.length === 0 && <tr><td className="px-3 py-6 text-center text-muted-foreground" colSpan={3}>No service users have been added yet.</td></tr>}
               </tbody>
             </table>

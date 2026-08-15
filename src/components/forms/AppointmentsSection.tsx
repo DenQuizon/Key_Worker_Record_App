@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { UKDateInput } from "@/components/ui/uk-date-input";
 import type { Appointment, AppointmentType, BookedStatus, Database } from "@/types/database";
 
 type AppointmentsSectionProps = {
@@ -140,5 +141,82 @@ export function AppointmentsSection({ serviceUserId, initialAppointments, appoin
     setBusy(false);
   }
 
-  return <section className="space-y-3"><div><h2 className="font-medium">Appointments</h2><p className="text-sm text-muted-foreground">Appointments belong to this service user and carry forward automatically every month.</p></div><div className="overflow-x-auto rounded-lg border"><table className="w-full min-w-220 text-left text-sm"><thead className="bg-muted/60 text-muted-foreground"><tr><th className="px-3 py-2 font-medium">Appointment</th><th className="px-3 py-2 font-medium">Last seen</th><th className="px-3 py-2 font-medium">Next due</th><th className="px-3 py-2 font-medium">Booked</th><th className="w-20 px-3 py-2"><span className="sr-only">Delete</span></th></tr></thead><tbody>{appointments.map((appointment) => { const urgency = urgencyStyles(appointment.next_due); return <tr className={urgency.className} key={appointment.id}><td className="min-w-52 px-3 py-2"><Select value={appointment.appointment_type_id ?? NO_TYPE} onValueChange={(value) => void selectType(appointment.id, value ?? null)}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent><SelectItem value={NO_TYPE}>Select appointment</SelectItem>{types.map((type) => <SelectItem key={type.id} value={type.id}>{type.name}</SelectItem>)}<SelectItem value={ADD_NEW_TYPE}>+ Add new type...</SelectItem></SelectContent></Select></td><td className="px-3 py-2"><Input aria-label="Last seen" type="date" value={appointment.last_seen ?? ""} onBlur={(event) => void saveAppointment(appointment.id, { last_seen: event.target.value || null })} onChange={(event) => changeLocal(appointment.id, { last_seen: event.target.value || null })} /></td><td className="px-3 py-2"><div className="space-y-1"><Input aria-label="Next due" type="date" value={appointment.next_due ?? ""} onBlur={(event) => void saveAppointment(appointment.id, { next_due: event.target.value || null })} onChange={(event) => changeLocal(appointment.id, { next_due: event.target.value || null })} />{urgency.label && <span className={getAppointmentUrgency(appointment.next_due) === "overdue" ? "text-xs font-medium text-red-700 dark:text-red-300" : "text-xs font-medium text-amber-700 dark:text-amber-300"}>{urgency.label}</span>}</div></td><td className="min-w-28 px-3 py-2"><Select value={appointment.booked} onValueChange={(value) => { const booked = (value ?? "N/A") as BookedStatus; changeLocal(appointment.id, { booked }); void saveAppointment(appointment.id, { booked }); }}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="Yes">Yes</SelectItem><SelectItem value="No">No</SelectItem><SelectItem value="N/A">N/A</SelectItem></SelectContent></Select></td><td className="px-3 py-2"><Button aria-label="Delete appointment" disabled={busy} onClick={() => void deleteAppointment(appointment)} size="icon-sm" variant="ghost"><Trash2 /></Button></td></tr>; })}{appointments.length === 0 && <tr><td className="px-3 py-5 text-center text-muted-foreground" colSpan={5}>No appointments recorded yet.</td></tr>}</tbody></table></div><div className="flex items-center gap-3"><Button disabled={busy} onClick={() => void addAppointment()}>{busy ? "Working..." : "Add appointment"}</Button>{status && <span className="text-sm text-muted-foreground">{status}</span>}</div><Dialog open={newTypeForAppointment !== null} onOpenChange={(open) => { if (!open && !busy) { setNewTypeForAppointment(null); setNewTypeName(""); } }}><DialogContent><DialogHeader><DialogTitle>Add appointment type</DialogTitle><DialogDescription>This type will be available for every service user.</DialogDescription></DialogHeader><div className="space-y-2"><Label htmlFor="appointment_type_name">Appointment type name</Label><Input autoFocus id="appointment_type_name" value={newTypeName} onChange={(event) => setNewTypeName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); void createAppointmentType(); } }} /></div><DialogFooter><Button disabled={busy || !newTypeName.trim()} onClick={() => void createAppointmentType()}>{busy ? "Adding..." : "Add type"}</Button></DialogFooter></DialogContent></Dialog></section>;
+  return (
+    <section className="space-y-3">
+      <div>
+        <h2 className="font-medium">Appointments</h2>
+        <p className="text-sm text-muted-foreground">Appointments belong to this service user and carry forward automatically every month.</p>
+      </div>
+      <div className="overflow-x-auto rounded-lg border">
+        <table className="w-full min-w-220 text-left text-sm">
+          <thead className="bg-muted/60 text-muted-foreground">
+            <tr>
+              <th className="px-3 py-2 font-medium">Appointment</th>
+              <th className="px-3 py-2 font-medium">Last seen</th>
+              <th className="px-3 py-2 font-medium">Next due</th>
+              <th className="px-3 py-2 font-medium">Booked</th>
+              <th className="w-20 px-3 py-2"><span className="sr-only">Delete</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {appointments.map((appointment) => {
+              const urgency = urgencyStyles(appointment.next_due);
+
+              return (
+                <tr className={urgency.className} key={appointment.id}>
+                  <td className="min-w-52 px-3 py-2">
+                    <Select value={appointment.appointment_type_id ?? NO_TYPE} onValueChange={(value) => void selectType(appointment.id, value ?? null)}>
+                      <SelectTrigger className="w-full">
+                        <SelectValue>{(value: string) => value === ADD_NEW_TYPE ? "+ Add new type..." : (types.find((type) => type.id === value)?.name ?? "Select appointment")}</SelectValue>
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value={NO_TYPE}>Select appointment</SelectItem>
+                        {types.map((type) => <SelectItem key={type.id} value={type.id}>{type.name}</SelectItem>)}
+                        <SelectItem value={ADD_NEW_TYPE}>+ Add new type...</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </td>
+                  <td className="px-3 py-2">
+                    <UKDateInput
+                      aria-label="Last seen"
+                      onBlurCommit={(value) => void saveAppointment(appointment.id, { last_seen: value })}
+                      onChange={(value) => changeLocal(appointment.id, { last_seen: value })}
+                      value={appointment.last_seen}
+                    />
+                  </td>
+                  <td className="px-3 py-2">
+                    <div className="space-y-1">
+                      <UKDateInput
+                        aria-label="Next due"
+                        onBlurCommit={(value) => void saveAppointment(appointment.id, { next_due: value })}
+                        onChange={(value) => changeLocal(appointment.id, { next_due: value })}
+                        value={appointment.next_due}
+                      />
+                      {urgency.label && <span className={getAppointmentUrgency(appointment.next_due) === "overdue" ? "text-xs font-medium text-red-700 dark:text-red-300" : "text-xs font-medium text-amber-700 dark:text-amber-300"}>{urgency.label}</span>}
+                    </div>
+                  </td>
+                  <td className="min-w-28 px-3 py-2">
+                    <Select value={appointment.booked} onValueChange={(value) => { const booked = (value ?? "N/A") as BookedStatus; changeLocal(appointment.id, { booked }); void saveAppointment(appointment.id, { booked }); }}>
+                      <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                      <SelectContent><SelectItem value="Yes">Yes</SelectItem><SelectItem value="No">No</SelectItem><SelectItem value="N/A">N/A</SelectItem></SelectContent>
+                    </Select>
+                  </td>
+                  <td className="px-3 py-2"><Button aria-label="Delete appointment" disabled={busy} onClick={() => void deleteAppointment(appointment)} size="icon-sm" variant="ghost"><Trash2 /></Button></td>
+                </tr>
+              );
+            })}
+            {appointments.length === 0 && <tr><td className="px-3 py-5 text-center text-muted-foreground" colSpan={5}>No appointments recorded yet.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex items-center gap-3"><Button disabled={busy} onClick={() => void addAppointment()}>{busy ? "Working..." : "Add appointment"}</Button>{status && <span className="text-sm text-muted-foreground">{status}</span>}</div>
+      <Dialog open={newTypeForAppointment !== null} onOpenChange={(open) => { if (!open && !busy) { setNewTypeForAppointment(null); setNewTypeName(""); } }}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>Add appointment type</DialogTitle><DialogDescription>This type will be available for every service user.</DialogDescription></DialogHeader>
+          <div className="space-y-2"><Label htmlFor="appointment_type_name">Appointment type name</Label><Input autoFocus id="appointment_type_name" value={newTypeName} onChange={(event) => setNewTypeName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); void createAppointmentType(); } }} /></div>
+          <DialogFooter><Button disabled={busy || !newTypeName.trim()} onClick={() => void createAppointmentType()}>{busy ? "Adding..." : "Add type"}</Button></DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
 }

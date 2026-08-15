@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { UKDateInput } from "@/components/ui/uk-date-input";
 import type { Appointment, AppointmentType } from "@/types/database";
 
 type HealthTabProps = MonthlyFormTabProps & {
@@ -52,13 +53,13 @@ export function HealthTab({ form, onChange, onSave, saving, message, serviceUser
 
       <section className="grid gap-4 rounded-lg border p-4 md:grid-cols-3">
         <div><Label>Nails checked?</Label><YesNoSelect value={form.nails_check} onValueChange={(value) => onChange("nails_check", value)} /></div>
-        <div><Label htmlFor="nails_date">Nails check date</Label><Input id="nails_date" type="date" value={form.nails_date ?? ""} onChange={(event) => onChange("nails_date", event.target.value)} /></div>
+        <div><Label htmlFor="nails_date">Nails check date</Label><UKDateInput id="nails_date" value={form.nails_date} onChange={(value) => onChange("nails_date", value ?? "")} /></div>
         <div><Label htmlFor="nails_comments">Nails comments</Label><Textarea id="nails_comments" value={form.nails_comments} onChange={(event) => onChange("nails_comments", event.target.value)} /></div>
       </section>
 
       <section className="grid gap-4 rounded-lg border p-4 md:grid-cols-3">
         <div><Label>Hair checked?</Label><YesNoSelect value={form.hair_check} onValueChange={(value) => onChange("hair_check", value)} /></div>
-        <div><Label htmlFor="hair_date">Hair check date</Label><Input id="hair_date" type="date" value={form.hair_date ?? ""} onChange={(event) => onChange("hair_date", event.target.value)} /></div>
+        <div><Label htmlFor="hair_date">Hair check date</Label><UKDateInput id="hair_date" value={form.hair_date} onChange={(value) => onChange("hair_date", value ?? "")} /></div>
         <div><Label htmlFor="hair_comments">Hair comments</Label><Textarea id="hair_comments" value={form.hair_comments} onChange={(event) => onChange("hair_comments", event.target.value)} /></div>
       </section>
 

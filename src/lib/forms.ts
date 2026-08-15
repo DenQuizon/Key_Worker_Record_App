@@ -73,8 +73,18 @@ export async function getOrCreateMonthlyForm(
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  let actorUsername = "";
+  if (user) {
+    const { data: actorProfile } = await supabase
+      .from("profiles")
+      .select("display_name, username")
+      .eq("id", user.id)
+      .maybeSingle();
+    actorUsername = actorProfile?.display_name || actorProfile?.username || "";
+  }
   await supabase.from("activity_log").insert({
     actor_id: user?.id ?? null,
+    actor_username: actorUsername,
     action: "form_created",
     details: prior
       ? "Created monthly form with CareDocs checks carried forward from the prior form."

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { UKDateInput } from "@/components/ui/uk-date-input";
 import { useAuth } from "@/context/AuthContext";
 import { createClient } from "@/lib/supabase/client";
 
@@ -68,7 +69,7 @@ export function AddServiceUserForm() {
       </div>
       <div className="space-y-2">
         <Label htmlFor="service-user-dob">DOB</Label>
-        <Input id="service-user-dob" onChange={(event) => setDateOfBirth(event.target.value)} type="date" value={dateOfBirth} />
+        <UKDateInput id="service-user-dob" onChange={(value) => setDateOfBirth(value ?? "")} value={dateOfBirth || null} />
       </div>
       <Button disabled={submitting} type="submit">{submitting ? "Adding..." : "Add service user"}</Button>
       {message && <p className="text-sm text-muted-foreground md:col-span-3">{message}</p>}

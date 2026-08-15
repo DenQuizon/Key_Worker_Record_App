@@ -51,7 +51,7 @@ export function AppUserRoleSelect({ profile: targetProfile }: { profile: Profile
   return (
     <div className="space-y-1">
       <Select disabled={saving} onValueChange={(value) => void changeRole(value)} value={role}>
-        <SelectTrigger className="w-32"><SelectValue /></SelectTrigger>
+        <SelectTrigger className="w-32"><SelectValue>{(value: AppRole) => value === "supervisor" ? "Supervisor" : "Staff"}</SelectValue></SelectTrigger>
         <SelectContent><SelectItem value="staff">Staff</SelectItem><SelectItem value="supervisor">Supervisor</SelectItem></SelectContent>
       </Select>
       {message && <p className="max-w-48 text-xs text-muted-foreground">{message}</p>}
